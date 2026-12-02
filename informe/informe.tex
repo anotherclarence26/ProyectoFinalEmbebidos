@@ -1,0 +1,548 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={\,}, group-minimum-digits=4}
+
+\newcommand{\completar}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\begin{document}
+
+\title{Estación de adquisición y control basada en el STM32F411 Black Pill con comunicación USB e interfaz gráfica}
+
+\author{\IEEEauthorblockN{Jhon Clarence Ramírez Ortiz\quad Código: 1193332650}
+\IEEEauthorblockA{Sistemas Embebidos -- Programa de Ingeniería Electrónica\\
+Universidad Tecnológica de Pereira, Pereira, Colombia\\
+\href{mailto:clarence.ramirez@utp.edu.co}{clarence.ramirez@utp.edu.co}}}
+
+\maketitle
+
+\begin{abstract}
+Este informe presenta el diseño, la implementación y la validación de una estación embebida de
+adquisición y control construida sobre la tarjeta Black Pill (STM32F411CEU6). La tarjeta se comunica con
+un computador mediante USB de clase CDC y un protocolo de texto propio; controla dos expansores de
+entradas y salidas PCF8574 por I2C, adquiere dos señales analógicas a una frecuencia de muestreo fija
+impuesta por un temporizador y transferida por DMA, genera dos señales PWM configurables y maneja dos
+salidas digitales. Una interfaz gráfica en Python permite operar todas las funciones, graficar la señal en
+tiempo real y obtener su espectro mediante la FFT, que también se calcula en el microcontrolador con la
+biblioteca CMSIS-DSP. El firmware es completamente no bloqueante. Con señales de frecuencia conocida, la
+frecuencia dominante se midió con un error inferior a \SI{0.09}{\percent}. En el montaje físico, una
+onda cuadrada de \SI{200}{\hertz} generada por el propio PWM se midió en \SI{200.05}{\hertz}
+(\SI{0.023}{\percent} de error) con una fundamental de \SI{2.062}{\volt}, a menos de \SI{0.1}{\percent} de la
+predicción teórica, y las pruebas por encima de la frecuencia de Nyquist reprodujeron el \emph{aliasing}
+esperado.
+\end{abstract}
+
+\begin{IEEEkeywords}
+STM32F411, USB CDC, PCF8574, I2C, ADC, DMA, PWM, FFT, CMSIS-DSP, PySide6.
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introducción}
+Una estación de adquisición y control reúne en un mismo equipo la medición de variables, el accionamiento
+de cargas y la supervisión desde un computador. El objetivo de este trabajo fue construir una estación de
+ese tipo con la tarjeta Black Pill, cuyo microcontrolador STM32F411CEU6 integra un núcleo Cortex-M4 con
+unidad de punto flotante de hasta \SI{100}{\mega\hertz}, \SI{512}{\kilo\byte} de memoria flash,
+\SI{128}{\kilo\byte} de SRAM, un ADC de 12~bits de hasta \SI{2.4}{MSPS} y un controlador USB 2.0 de
+velocidad completa con PHY integrado~\cite{ds10314}. Gracias a este último, el computador reconoce la
+tarjeta como un puerto serie virtual sin adaptadores adicionales~\cite{um1734}.
+
+El enunciado exige: comunicación USB CDC con un protocolo propio y robusto; una interfaz gráfica con
+selección de puerto, estado de conexión y registro de comandos; control de expansores PCF8574 con escaneo
+del bus; adquisición, gráfica y análisis espectral del ADC; dos salidas digitales; PWM con frecuencia y
+ciclo de trabajo ajustables, y un firmware modular sin retardos que bloqueen la atención del USB. El
+trabajo parte de las guías del curso sobre USB CDC y UART por interrupciones~\cite{guias} y de la clase
+\texttt{PCF8574} desarrollada en clase, que aquí se completa y se integra en una arquitectura en C++.
+
+% =====================================================================
+\section{Descripción del sistema}
+La Fig.~\ref{fig:bloques} resume la arquitectura. En el computador, la interfaz gráfica envía órdenes de
+texto y recibe respuestas y datos. En la tarjeta, el firmware sigue el esquema de \emph{super-loop} no
+bloqueante: las interrupciones (USB, DMA del ADC y UART) se limitan a mover datos a búferes y a marcar
+eventos, y el bucle principal interpreta las órdenes, ejecuta las tareas periódicas y vacía la cola de
+transmisión. Ninguna tarea espera de forma activa, de modo que el USB se atiende en todo momento.
+
+La Tabla~\ref{tab:requisitos} relaciona cada requisito del enunciado con la solución adoptada.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/diagrama_bloques.pdf}
+\caption{Diagrama de bloques: interfaz gráfica en el PC, módulos del firmware y hardware externo.}
+\label{fig:bloques}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Requisitos del enunciado y solución implementada}
+\label{tab:requisitos}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Requisito & Solución \\ \midrule
+USB CDC y protocolo & Órdenes ASCII con respuesta \texttt{OK}/\texttt{ERR}; recepción por \emph{callback} y búfer circular \\
+Interfaz gráfica & PySide6 y pyqtgraph; puerto, estado, registro, 4 pestañas \\
+PCF8574 & Dos expansores: 0x20 de salidas (LEDs) y 0x21 de entradas; escaneo I2C, escritura por pin y de 8 bits \\
+ADC & 2 canales, TIM3 + DMA, $f_s$ de \SIrange{1}{50000}{\hertz}, envío continuo, CSV \\
+FFT & Hann o Hamming, sin DC, eje en Hz, pico, $\Delta f$, $f_s/2$; también en el STM32 \\
+Salidas digitales & PC13 y PB12: encender, apagar, alternar y estado \\
+PWM & TIM2 y TIM1; \SI{1}{\hertz}--\SI{100}{\kilo\hertz}, 0--\SI{100}{\percent}; frecuencia real reportada \\
+Bonificaciones & DMA multicanal, CMSIS-DSP, CSV, segundo PWM, configuración guardada, interrupciones \\ \bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Hardware}
+\subsection{Esquema eléctrico}
+La Fig.~\ref{fig:esquema} muestra el esquema de conexiones y la Tabla~\ref{tab:pines}, la asignación de
+pines. Todo el sistema opera con lógica de \SI{3.3}{\volt}: el STM32F411 funciona entre
+\SIrange{1.7}{3.6}{\volt}~\cite{ds10314} y el PCF8574 entre \SIrange{2.5}{6}{\volt}~\cite{pcf8574}; por
+eso los expansores se alimentan desde el regulador de la tarjeta y ni el bus I2C ni sus pines superan nunca
+\SI{3.3}{\volt}. Esto importa porque PA1 y PA4, configurados como entradas analógicas, no toleran
+\SI{5}{\volt}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.93\textwidth]{figs/esquema_conexiones.pdf}
+\caption{Esquema de conexiones de la estación: dos PCF8574 en el mismo bus I2C, potenciómetros, PWM, salidas digitales y niveles lógicos.}
+\label{fig:esquema}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Asignación de pines del STM32F411CEU6}
+\label{tab:pines}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pin & Periférico & Función \\ \midrule
+PA1 & ADC1\_IN1 & Canal 0: pot. 1 o señal de prueba \\
+PA4 & ADC1\_IN4 & Canal 1: potenciómetro 2 \\
+PA5 & TIM2\_CH1 & PWM1 (LED y señal de prueba) \\
+PA8 & TIM1\_CH1 & PWM2 (punto de prueba) \\
+PB6 / PB7 & I2C1 & SCL / SDA de ambos expansores \\
+PC13 & GPIO & OUT1: LED de la tarjeta (activo en bajo) \\
+PB12 & GPIO & OUT2: LED externo \\
+PA11 / PA12 & USB OTG FS & D$-$ / D$+$ (USB CDC) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Expansores PCF8574}
+Se usan dos módulos PCF8574 en el mismo bus I2C. Su dirección de 7~bits es $0100\,A_2A_1A_0$: el primero,
+con $A_2A_1A_0 = 000$, queda en 0x20, y el segundo, con $A_0$ a \SI{3.3}{\volt}, en 0x21. Este dispositivo
+no tiene registro de dirección: cada uno de sus ocho pines es cuasi-bidireccional y, al encender, todos
+quedan en alto con una fuente de corriente débil hacia $V_{CC}$~\cite{pcf8574}. Por eso:
+\begin{itemize}
+\item En el expansor 0x20 (salidas) los LEDs se conectan en configuración \emph{sink}
+(\SI{3.3}{\volt}--\SI{330}{\ohm}--LED--P$n$) y se encienden escribiendo un 0, ya que cada pin admite hasta
+\SI{25}{\milli\ampere} en bajo pero solo una corriente pequeña en alto. Cada LED toma
+$(3{,}3-2{,}0)/330 \approx \SI{4}{\milli\ampere}$.
+\item En el expansor 0x21 (entradas) los pines se mantienen en 1 y se conectan a GND mediante pulsadores
+(o un cable); la fuente débil sostiene el alto y, al cerrar el contacto, la lectura cambia a 0, sin
+resistencias externas.
+\end{itemize}
+Para que ninguna escritura anule por error una entrada, el firmware guarda una \emph{máscara de entradas}
+por expansor y la aplica en cada escritura, $v_{\text{escrito}} = v \mathbin{|} m$, con $m=\text{0x00}$ en
+0x20 y $m=\text{0xFF}$ en 0x21. La orden \texttt{PCF CFG} cambia la máscara; por ejemplo, 0xF0 convierte un
+mismo chip en cuatro salidas y cuatro entradas.
+
+\subsection{Entradas analógicas y salidas}
+Cada canal del ADC lee el cursor de un potenciómetro de \SI{10}{\kilo\ohm} entre \SI{3.3}{\volt} y GND. El
+esquema prevé un condensador opcional de \SI{100}{\nano\farad} a tierra como filtro, que no se usó en el
+montaje. Para la prueba espectral, un puente sustituye el
+potenciómetro del canal~0 por la salida PWM1 (o por un generador con \emph{offset} de \SI{1.65}{\volt}),
+siempre a través de una resistencia serie de \SI{1}{\kilo\ohm}, de modo que la señal permanece entre 0 y
+\SI{3.3}{\volt}. PWM1 y OUT2 manejan un LED con \SI{330}{\ohm}; PWM2 queda libre como punto de prueba en
+PA8.
+
+% =====================================================================
+\section{Firmware}
+\subsection{Organización y reloj}
+La configuración de periféricos se hizo en STM32CubeMX (archivo \texttt{.ioc}) y el proyecto se compila en
+STM32CubeIDE. El código generado se limita a llamar \texttt{App\_Init()} y \texttt{App\_Loop()} dentro de
+los bloques \texttt{USER CODE}, de modo que la configuración puede regenerarse sin tocar la aplicación.
+La aplicación se divide en los módulos que sugiere la guía: \texttt{transport} (USB y UART con sus
+búferes), \texttt{usb\_cmd} (intérprete del protocolo), \texttt{PCF8574}, \texttt{adc\_acq}, \texttt{pwm},
+\texttt{gpio\_out} y \texttt{spectrum} (FFT).
+
+El reloj parte del cristal HSE de \SI{25}{\mega\hertz} de la tarjeta~\cite{weact}. Con el PLL configurado en
+$M=25$, $N=192$, $P=2$ y $Q=4$ se obtiene $f_{\text{VCO}} = \SI{192}{\mega\hertz}$,
+$\text{SYSCLK} = \SI{96}{\mega\hertz}$ y exactamente \SI{48}{\mega\hertz} para el USB. APB1 se divide entre
+2 para no exceder su límite de \SI{50}{\mega\hertz}; en consecuencia, los temporizadores de ambos buses
+reciben \SI{96}{\mega\hertz}~\cite{rm0383}.
+
+\subsection{Comunicación USB no bloqueante}
+La función \texttt{CDC\_Receive\_FS()} se ejecuta dentro de la interrupción del USB y solo copia los bytes
+recibidos a un búfer circular de \SI{1}{\kibi\byte} antes de rearmar la recepción. En el bucle principal,
+\texttt{readLine()} arma la línea hasta encontrar \texttt{\textbackslash n} y, si todavía no está completa,
+retorna de inmediato. Las líneas de más de 95 caracteres se descartan completas y se informa
+\texttt{ERR LINEA\_LARGA}.
+
+Las respuestas se escriben en una cola de transmisión de \SI{16}{\kibi\byte}. La función \texttt{poll()} la
+envía por bloques cuando el endpoint está libre y, si \texttt{CDC\_Transmit\_FS()} devuelve
+\texttt{USBD\_BUSY}, conserva el bloque y lo reintenta en la vuelta siguiente, como recomienda la guía del
+curso~\cite{guias}. Ningún módulo usa \texttt{HAL\_Delay()}: la secuencia de prueba del PCF8574, que en la
+versión de clase acumulaba casi \SI{5}{\second} de retardos, se reescribió como una máquina de estados
+temporizada con \texttt{HAL\_GetTick()}.
+
+\subsection{Adquisición del ADC}
+TIM3 genera un evento TRGO en cada desbordamiento. Cada evento dispara una conversión del grupo regular en
+modo \emph{scan} (IN1 y luego IN4, con 56 ciclos de muestreo y un reloj de ADC de
+\SI{24}{\mega\hertz}). El DMA2 Stream0 copia los resultados a un búfer circular de $2\times128$ pares, y las
+interrupciones de mitad y fin de transferencia procesan una mitad mientras el DMA llena la otra. La
+frecuencia de muestreo resulta
+\begin{equation}
+f_s = \frac{f_{\text{TIM}}}{(\text{PSC}+1)(\text{ARR}+1)}, \qquad f_{\text{TIM}}=\SI{96}{\mega\hertz},
+\label{eq:fs}
+\end{equation}
+donde el firmware elige el menor PSC que mantiene $\text{ARR}\le 65535$. Así, $f_s$ queda fijada por el
+cristal y no depende de la carga del procesador; por ejemplo, \SI{10}{\kilo\hertz} se obtiene exactamente
+con PSC~$=0$ y ARR~$=9599$. En el envío continuo se reporta el promedio de las muestras de cada periodo,
+que actúa como filtro de decimación; para la FFT se capturan $N$ muestras consecutivas de un canal.
+
+\subsection{PWM}
+PWM1 usa TIM2, de 32~bits, y PWM2 usa TIM1, de 16~bits. La frecuencia sigue~\eqref{eq:fs} y el ciclo de
+trabajo vale $D = \text{CCR}/(\text{ARR}+1)$. El firmware calcula PSC, ARR y CCR, los aplica con un evento
+de actualización y devuelve la frecuencia realmente obtenida. Como muestra la Tabla~\ref{tab:pwm}, a baja
+frecuencia TIM2 conserva mucha más resolución gracias a sus 32~bits. Al arrancar, PWM1 genera \SI{1}{\kilo\hertz} al \SI{50}{\percent} y PWM2 \SI{2}{\kilo\hertz} al
+\SI{25}{\percent}.
+
+\begin{table}[!t]
+\centering
+\caption{Parámetros calculados por el firmware para el PWM}
+\label{tab:pwm}
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{TIM2 (32 bits)} & \multicolumn{2}{c}{TIM1 (16 bits)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$f$ (Hz) & PSC & ARR & PSC & ARR & Res. TIM1 \\ \midrule
+1      & 0 & \num{95999999} & 1464 & \num{65528} & 16,0 bits \\
+50     & 0 & \num{1919999}  & 29   & \num{63999} & 16,0 bits \\
+1000   & 0 & \num{95999}    & 1    & \num{47999} & 15,6 bits \\
+20000  & 0 & \num{4799}     & 0    & \num{4799}  & 12,2 bits \\
+100000 & 0 & \num{959}      & 0    & \num{959}   & 9,9 bits \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Clase PCF8574}
+Se conservó la interfaz de la clase vista en el curso (\texttt{LeerRegistro}, \texttt{EscribirRegistro},
+\texttt{LeerPin}, \texttt{VerificarDireccion}, \texttt{dec2bin}) y se completó \texttt{EscribirPin}. En
+lugar de leer el puerto, esta función opera sobre un registro sombra $s$ con el último valor escrito:
+$s \mathbin{|} (1\ll p)$ para poner un 1 y $s \mathbin{\&} \lnot(1\ll p)$ para poner un 0. Leer el puerto
+sería incorrecto, porque un pulsador presionado se leería como 0 y, al reescribirlo, se perdería su pull-up.
+También se añadieron la máscara de entradas y el estado de la última transacción, que permite responder
+\texttt{ERR I2C\_NACK} cuando el dispositivo no contesta.
+
+\subsection{FFT en el microcontrolador}
+Como bonificación, la orden \texttt{FFT c N fs} captura un bloque y aplica en el STM32 los mismos pasos que
+la interfaz gráfica: conversión a voltios, resta de la media, ventana de Hann
+$w[n]=0{,}5\,(1-\cos\frac{2\pi n}{N-1})$~\cite{harris}, \texttt{arm\_rfft\_fast\_f32}, magnitud con
+\texttt{arm\_cmplx\_mag\_f32} y búsqueda del máximo con \texttt{arm\_max\_f32}~\cite{cmsisdsp}. La frecuencia
+del pico se refina por interpolación parabólica,
+\begin{equation}
+f_{\text{pico}} = \left(k + \frac{1}{2}\frac{|X_{k-1}|-|X_{k+1}|}{|X_{k-1}|-2|X_k|+|X_{k+1}|}\right)\frac{f_s}{N},
+\end{equation}
+y la amplitud de la senoide se estima como $A = 2|X_k|/\sum w[n]$. La respuesta incluye además los ciclos
+de CPU empleados, medidos con el contador DWT.
+
+% =====================================================================
+\section{Protocolo de comunicación}
+Las órdenes son líneas ASCII terminadas en \texttt{\textbackslash n}. Se aceptan mayúsculas o minúsculas y
+números decimales o hexadecimales. Cada orden recibe exactamente una respuesta inmediata, \texttt{OK} o
+\texttt{ERR <motivo>}, en el mismo orden de llegada. Los datos periódicos o diferidos viajan como mensajes
+asíncronos con prefijo propio (\texttt{ADC}, \texttt{DATA}, \texttt{FFT} o \texttt{EVT}). Esta regla
+permite que la interfaz asocie cada respuesta con su orden mediante una cola FIFO, aun con varias órdenes
+en curso, y facilita depurar desde cualquier terminal serie. La Tabla~\ref{tab:protocolo} resume el
+protocolo; la versión completa, con sus 15 códigos de error, está en \texttt{docs/protocolo.md}.
+
+\begin{table}[!t]
+\centering
+\caption{Resumen del protocolo}
+\label{tab:protocolo}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Orden & Respuesta \\ \midrule
+\texttt{PING} & \texttt{OK PONG} \\
+\texttt{I2C SCAN} & \texttt{OK 0x20 0x21} \\
+\texttt{PCF WR 0x20 0x0A} / \texttt{PCF RD 0x21} & \texttt{OK} / \texttt{OK 0xFD} \\
+\texttt{PCF PIN 0x20 3 0} & \texttt{OK 0x02} \\
+\texttt{PCF CFG 0x20 0xF0} & \texttt{OK 0xF0} \\
+\texttt{OUT 1 ON} / \texttt{OUT 2 TOGGLE} & \texttt{OK 1 ON} / \texttt{OK 2 OFF} \\
+\texttt{PWM 1 FREQ 1000 DUTY 50} & \texttt{OK 1 FREQ 1000.000 DUTY 50.00 ON} \\
+\texttt{ADC RD 0} & \texttt{OK 2048 1.650} \\
+\texttt{ADC FS 2000} & \texttt{OK 2000.000} \\
+\texttt{ADC STREAM ALL 20} / \texttt{ADC STOP} & \texttt{OK}, luego \texttt{ADC 0 2048 1.650 t} / \texttt{OK} \\
+\texttt{ADC BLOCK 0 512 10000} & \texttt{OK BLOCK}, luego \texttt{DATA 512 10000 0 v\textsubscript{1}…} \\
+\texttt{FFT 0 1024 10000} & \texttt{OK FFT}, luego \texttt{FFT … f\textsubscript{p} A …} \\
+orden inválida & \texttt{ERR CMD\_DESCONOCIDO}, \texttt{ERR ARGS}, … \\ \bottomrule
+\end{tabular}}
+\end{table}
+
+% =====================================================================
+\section{Interfaz gráfica}
+La interfaz se escribió en Python con PySide6 y pyqtgraph. Su barra superior permite elegir el puerto (la
+Black Pill se identifica por su VID/PID), conectar y desconectar, ver el estado de la conexión y medir con
+\texttt{PING} el tiempo de ida y vuelta. Debajo hay cuatro pestañas y un registro de órdenes enviadas y
+recibidas que admite órdenes manuales.
+
+Un hilo dedicado lee el puerto y entrega las líneas a la ventana mediante señales de Qt, de modo que la
+interfaz nunca se congela. Cada orden queda en una cola de pendientes con tiempo límite; los errores se
+destacan en rojo en el registro y en la barra de estado, y si se desconecta el cable la interfaz cierra el
+puerto y deshabilita los controles.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{figs/gui_digital.png}
+\caption{Pestaña de E/S digital con la tarjeta real: \texttt{I2C SCAN} detecta 0x20 y 0x21, el panel del
+segundo expansor se activa solo y queda configurado como 8 entradas, y abajo están las salidas OUT1 y OUT2.}
+\label{fig:gui_io}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[height=5.6cm]{figs/gui_fft.png}\hfill
+\includegraphics[height=5.6cm]{figs/gui_fft_mcu.png}
+\caption{Pestaña FFT con la tarjeta real y PWM1 (\SI{200}{\hertz}, \SI{50}{\percent}) conectado a PA1.
+Izquierda: bloque de \num{1024} muestras a \SI{5}{\kilo\hertz} y su espectro, con la fundamental en
+\SI{200.05}{\hertz} y los armónicos de la onda cuadrada. Derecha: la misma medición calculada en el STM32
+con CMSIS-DSP (\SI{200.05}{\hertz}, \SI{2.0625}{\volt}, \SI{6.58}{\milli\second}).}
+\label{fig:gui_fft}
+\end{figure*}
+
+Las pestañas cumplen estas funciones:
+\begin{enumerate}
+\item \textbf{E/S digital y PCF8574}: escaneo del bus; un panel por expansor (0x20 de salidas y 0x21 de
+entradas, que se activa al detectarlo) con botones para escribir pin a pin o los 8~bits a la vez,
+indicadores con lectura periódica y selector del uso de los pines, y control de OUT1 y OUT2 (Fig.~\ref{fig:gui_io}).
+\item \textbf{PWM}: frecuencia, ciclo de trabajo y habilitación de cada canal, con la frecuencia real
+devuelta por el firmware.
+\item \textbf{ADC}: envío continuo de uno o dos canales con periodo configurable, gráfica de voltaje contra
+tiempo, valores en cuentas y en voltios, mínimo, máximo y promedio, y exportación a CSV
+(Fig.~\ref{fig:adc_lab}).
+\item \textbf{FFT}: captura de bloques, señal y espectro en hertz (Fig.~\ref{fig:gui_fft}), con $\Delta f$,
+$f_s/2$, frecuencia dominante, error respecto a la frecuencia esperada y aviso de \emph{aliasing}.
+\end{enumerate}
+La configuración puede guardarse y cargarse en JSON.
+
+% =====================================================================
+\section{Pruebas y resultados}
+\subsection{Metodología}
+Además de las pruebas sobre la tarjeta, los mismos archivos fuente del firmware se compilaron en el PC con
+una capa HAL simulada que expone un puerto serie virtual. Esa capa simula los PCF8574 en 0x20 y 0x21, con pulsadores
+en P0--P3 del segundo, y genera en el canal~0 la señal $1{,}65 + \sin(2\pi f_0 t) + 0{,}25\sin(2\pi\,3f_0 t)$~V más ruido.
+Con ella se automatizaron 44 pruebas del protocolo (\texttt{test\_protocolo.py}, que también funciona contra
+la tarjeta real) y se validó la FFT antes del montaje. El firmware de la tarjeta compila sin advertencias y
+ocupa \SI{185}{\kilo\byte} de flash y \SI{54}{\kilo\byte} de RAM.
+
+\subsection{Protocolo y robustez}
+Las 44 pruebas fueron satisfactorias. Cubren las respuestas a todas las órdenes y la protección de las
+entradas: escribir 0x00 en el expansor 0x21 no altera sus entradas, y con la máscara mixta 0xF0 escribir 0x05 en 0x20 deja 0xF5 en el registro.
+También verifican los errores ante una dirección sin dispositivo (\texttt{ERR I2C\_NACK 0x27}), una dirección
+o un canal inválidos, valores fuera de rango, $N$ que no es potencia de 2, una orden desconocida y una línea
+de 150 caracteres. Además, el envío continuo de dos canales cada \SI{20}{\milli\second} produjo entre 99 y
+100 líneas por segundo (se esperaban 100) y se recibieron bloques \texttt{DATA} completos de \num{1024}
+valores. En ningún caso el firmware dejó de responder. En la primera prueba sobre la tarjeta, sin expansor ni pull-ups, \texttt{I2C SCAN} tardaba cerca de \SI{3}{\second}, porque la HAL esperaba su tiempo límite en cada una de las 112 direcciones. Se corrigió abortando el escaneo al primer bus ocupado y respondiendo \texttt{ERR I2C\_BUS}, lo que en el simulador de PC toma menos de \SI{2}{\milli\second}.
+
+\subsection{Validación de la FFT}
+La Tabla~\ref{tab:fft} compara la frecuencia dominante obtenida por la interfaz y por el STM32 con la
+esperada. El error es inferior a \SI{0.09}{\percent} y, gracias a la interpolación, siempre menor que
+$\Delta f/2$. Las dos últimas filas son pruebas de \emph{aliasing} con $f_0 > f_s/2$: una senoide de
+\SI{1000}{\hertz} muestreada a \SI{1600}{\hertz} aparece en $|1000-1600| = \SI{600}{\hertz}$, y una de
+\SI{4200}{\hertz} muestreada a \SI{5000}{\hertz} aparece en \SI{800}{\hertz}, tal como predice el
+plegamiento espectral. La amplitud estimada varía entre \num{0.90} y \num{1.00}~V según dónde caiga la
+frecuencia respecto a los bins, efecto conocido como pérdida de festoneo de la ventana de Hann (hasta
+\SI{1.4}{\deci\bel})~\cite{harris}.
+
+\begin{table}[!t]
+\centering
+\caption{Validación de la FFT con señal simulada de frecuencia conocida}
+\label{tab:fft}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$f_0$ & $f_s$ & $N$ & $\Delta f$ & $f_{\text{esp}}$ & $f_{\text{PC}}$ / $f_{\text{MCU}}$ & Error \\
+(Hz) & (Hz) & & (Hz) & (Hz) & (Hz) & (\%) \\ \midrule
+50   & 1000  & 1024 & 0,977  & 50   & 49,96 / 49,96     & $-0{,}085$ \\
+440  & 5000  & 1024 & 4,883  & 440  & 439,87 / 439,87   & $-0{,}030$ \\
+1000 & 10000 & 512  & 19,531 & 1000 & 999,14 / 999,15   & $-0{,}086$ \\
+1000 & 10000 & 1024 & 9,766  & 1000 & 999,58 / 999,58   & $-0{,}042$ \\
+3000 & 20000 & 1024 & 19,531 & 3000 & 3000,84 / 3000,83 & $+0{,}028$ \\
+3000 & 50000 & 2048 & 24,414 & 3000 & 3000,71 / 3000,70 & $+0{,}024$ \\ \midrule
+1000 & 1600  & 512  & 3,125  & 600  & 600,00 / 600,00   & $0{,}000$ \\
+4200 & 5000  & 1024 & 4,883  & 800  & 800,18 / 800,18   & $+0{,}022$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pruebas en la tarjeta}
+El montaje se armó y se probó por etapas (Fig.~\ref{fig:fotos}): primero la comunicación USB y las salidas
+digitales, luego cada expansor, los potenciómetros y por último la FFT. La Tabla~\ref{tab:lab} resume los
+resultados. Como no se dispuso de generador de funciones ni de osciloscopio, la señal de prueba de la FFT
+fue el propio PWM1 llevado a PA1 a través de \SI{1}{\kilo\ohm}. Así la FFT mide la frecuencia del PWM con
+la referencia del cristal de \SI{25}{\mega\hertz}, y el ciclo de trabajo puede deducirse del nivel DC y de
+los armónicos.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\columnwidth]{figs/foto_montaje.jpg}\\[2pt]
+\includegraphics[width=0.85\columnwidth]{figs/foto_modulo2.jpg}
+\caption{Arriba: montaje completo. En la protoboard, la Black Pill, los cuatro LEDs (dos de OUT2 y PWM1
+y dos del PCF8574 \#1), los cuatro pulsadores y los dos potenciómetros; a la derecha, los módulos PCF8574
+\#1 (arriba) y \#2 (abajo). Abajo: módulo \#2 con el puente A0 hacia $+$ (dirección 0x21); A1 y A2 quedan
+hacia $-$.}
+\label{fig:fotos}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Resultados en el montaje físico}
+\label{tab:lab}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.85cm}@{}}
+\toprule
+Prueba & Esperado & Medido \\ \midrule
+\texttt{ID} por USB CDC (COM3) & respuesta \texttt{OK} & \texttt{OK ESTACION-BP 1.0} \\
+OUT1 (PC13), OUT2 (PB12) & ON / OFF / TOGGLE & correcto en ambas \\
+PWM1 \SI{1}{\hertz}, D variable & parpadeo de \SI{1}{\second}; brillo $\propto D$ & correcto \\
+PWM2 \SI{2}{\kilo\hertz} / \SI{25}{\percent} & \SI{2000}{\hertz}, \SI{125}{\micro\second} & reportado \SI{2000.000}{\hertz}, $t_{\text{alto}}$ = \SI{0.125}{\milli\second} \\
+\texttt{I2C SCAN} & 0x20 0x21 & \texttt{OK 0x20 0x21} \\
+LEDs P0, P1 de 0x20 & encienden con 0 & correcto \\
+Entradas P0--P3 de 0x21 & 0xFE, 0xFD, 0xFB, 0xF7 & correcto en los cuatro \\
+Potenciómetros (PA1, PA4) & \SIrange{0}{3.3}{\volt}, 0--4095 & \SIrange{0.000}{3.300}{\volt}, 0--4095 en ambos \\
+FFT (PC), PWM1 \SI{200}{\hertz} & \SI{200}{\hertz}, \SI{2.063}{\volt} & \SI{200.05}{\hertz} (+\SI{0.023}{\percent}), \SI{2.062}{\volt} \\
+FFT (STM32), mismo bloque & igual al PC & \SI{200.05}{\hertz}, \SI{2.0625}{\volt}, \SI{6.58}{\milli\second} \\
+Nivel DC, PWM1 \SI{200}{\hertz} & $D\,V_{pp}$ & \SI{1.552}{\volt} ($D$ = \SI{47.9}{\percent}) \\
+PWM1 \SI{1}{\kilo\hertz}, $f_s$ = \SI{5}{\kilo\hertz} & \SI{1000}{\hertz}; 3.\textsuperscript{er} arm. en \SI{2000}{\hertz} & \SI{1000.21}{\hertz}; \SI{2000}{\hertz} \\
+PWM1 \SI{3}{\kilo\hertz}, $f_s$ = \SI{5}{\kilo\hertz} & alias en \SI{2000}{\hertz} & \SI{2000.16}{\hertz} y aviso de \emph{aliasing} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/lab_fft200.pdf}
+\caption{PWM1 de \SI{200}{\hertz} medido en PA1 ($f_s$ = \SI{5}{\kilo\hertz}, $N$ = \num{1024}). Arriba: primeros
+\SI{25}{\milli\second} del bloque. Abajo: espectro medido y amplitudes teóricas de la onda cuadrada con
+$V_{pp}$ = \SI{3.248}{\volt} y $D$ = \SI{47.85}{\percent}.}
+\label{fig:fft200}
+\end{figure}
+
+\textbf{Onda cuadrada de \SI{200}{\hertz}.} Una onda rectangular de amplitud pico a pico $V_{pp}$ y ciclo de
+trabajo $D$ tiene armónicos de amplitud
+\begin{equation}
+A_n = \frac{2V_{pp}}{n\pi}\,\lvert\sin(n\pi D)\rvert .
+\end{equation}
+Con $f_s$ = \SI{5}{\kilo\hertz} cada periodo contiene 25 muestras, así que el ADC ve 12 en alto y 13 en bajo,
+y el ciclo de trabajo efectivo del bloque es $D$ = \SI{47.85}{\percent} (nivel DC de \SI{1.552}{\volt}). Con
+$V_{pp}$ = \SI{3.248}{\volt} medido, la Fig.~\ref{fig:fft200} y la Tabla~\ref{tab:arm} muestran que los
+armónicos medidos siguen la teoría. La fundamental difiere menos de \SI{0.1}{\percent}. Los armónicos pares,
+que serían nulos con $D$ = \SI{50}{\percent}, aparecen con unos \SI{0.13}{\volt}, tal como predice la ecuación.
+
+\begin{table}[!t]
+\centering
+\caption{Armónicos de la onda cuadrada de \SI{200}{\hertz}}
+\label{tab:arm}
+\footnotesize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $f$ (Hz) & $A_{\text{teo}}$ (V) & $A_{\text{med}}$ (V) & Dif. (\%) \\ \midrule
+1 & 200,05  & 2,063 & 2,062 & $-0{,}05$ \\
+2 & 400,4   & 0,139 & 0,131 & $-5{,}8$ \\
+3 & 600,6   & 0,675 & 0,684 & $+1{,}3$ \\
+5 & 1001,0  & 0,390 & 0,407 & $+4{,}4$ \\
+7 & 1401,4  & 0,263 & 0,287 & $+9{,}1$ \\
+9 & 1801,8  & 0,189 & 0,221 & $+17$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+La diferencia crece con el orden del armónico porque las componentes por encima de $f_s/2$ (\num{2600},
+\num{3000}, \dots\ Hz) se pliegan sobre las de abajo y se suman a ellas. El ADC no tiene filtro
+\emph{antialiasing} y la onda cuadrada no está limitada en banda.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/lab_alias.pdf}
+\caption{\emph{Aliasing} medido con $f_s$ = \SI{5}{\kilo\hertz} ($f_s/2$ = \SI{2.5}{\kilo\hertz}). Arriba: el tercer
+armónico de una onda de \SI{1}{\kilo\hertz} aparece en \SI{2000}{\hertz}. Abajo: una onda de
+\SI{3}{\kilo\hertz} aparece en \SI{2000}{\hertz} y su tercer armónico en \SI{1000}{\hertz}.}
+\label{fig:alias}
+\end{figure}
+
+\textbf{\emph{Aliasing}.} Una componente de frecuencia $f$ muestreada a $f_s$ aparece en
+$\lvert f - k f_s\rvert$, para el entero $k$ que deja el resultado entre 0 y $f_s/2$. Con PWM1 a
+\SI{3}{\kilo\hertz}, la fundamental apareció en \SI{2000.16}{\hertz} ($5000-3000$) y su tercer armónico
+(\SI{9}{\kilo\hertz}) en \SI{1000}{\hertz} ($\lvert 9000-2\cdot5000\rvert$). Con PWM1 a \SI{1}{\kilo\hertz},
+el tercer armónico (\SI{3}{\kilo\hertz}) apareció también en \SI{2000}{\hertz} (Fig.~\ref{fig:alias}). La
+interfaz detectó el caso y mostró el aviso con la frecuencia esperada.
+
+\textbf{ADC y potenciómetros.} La Fig.~\ref{fig:adc_lab} muestra \SI{10}{\second} del registro exportado a CSV.
+Cada canal recorre todo el rango (\numrange{0}{4095} cuentas, \SIrange{0}{3.300}{\volt}) y solo cambia
+cuando se gira su propio potenciómetro, sin acoplamiento entre canales.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/lab_adc.pdf}
+\caption{Registro del ADC (CSV exportado por la interfaz, una muestra cada \SI{20}{\milli\second} por canal)
+mientras se gira el potenciómetro 1 y luego el 2.}
+\label{fig:adc_lab}
+\end{figure}
+
+\textbf{Defecto encontrado y corregido.} En la primera captura de \SI{200}{\hertz}, los primeros
+$\approx$\SI{17}{\milli\second} del bloque mostraban la onda ``comprimida''. Eran unas 85 muestras tomadas
+todavía con la $f_s$ anterior (\SI{1}{\kilo\hertz}), que estaban en la mitad del búfer DMA en curso cuando
+se cambió la frecuencia. Se corrigió descartando una mitad completa del búfer (128 pares + 2) cuando la
+orden de captura cambia $f_s$, y alargando en la misma proporción el tiempo límite de la respuesta. Las
+capturas de las Figs.~\ref{fig:gui_fft}, \ref{fig:fft200} y \ref{fig:alias} se tomaron con el firmware
+corregido, y la señal es uniforme desde la primera muestra.
+
+% =====================================================================
+\section{Conclusiones}
+\begin{itemize}
+\item Separar la captura de bytes en la interrupción (búfer circular) de su procesamiento en el bucle
+principal, y sustituir los retardos por temporización con \texttt{HAL\_GetTick()}, permitió atender el USB
+de forma continua incluso mientras se enviaban bloques de \num{2048} muestras.
+\item Disparar el ADC con TIM3 y transferir los datos por DMA fija la frecuencia de muestreo con la
+exactitud del cristal y la independiza de la carga del procesador, condición indispensable para que el eje
+de frecuencia de la FFT sea correcto.
+\item La ventana de Hann, la eliminación de la componente DC y la interpolación parabólica dieron errores de
+frecuencia inferiores a \SI{0.09}{\percent}, menores que la resolución $\Delta f = f_s/N$. Las pruebas por
+encima de $f_s/2$ confirmaron el \emph{aliasing} esperado.
+\item La FFT calculada en el STM32 con CMSIS-DSP coincidió con la de NumPy (\SI{200.05}{\hertz} en ambas,
+\SI{6.58}{\milli\second} de cálculo para \num{1024} puntos), lo que valida ambas implementaciones entre sí.
+\item Sin generador ni osciloscopio, el propio PWM sirvió como señal de prueba. La FFT midió su
+frecuencia con \SI{0.023}{\percent} de error y sus armónicos con la amplitud que predice la serie de
+Fourier, y permitió observar el \emph{aliasing} de una señal no limitada en banda.
+\item Probar el montaje por etapas permitió aislar cada falla, como un cable mal conectado o el puente de
+dirección del segundo expansor, y destapó un defecto real del firmware: muestras con la $f_s$ anterior al
+inicio del bloque.
+\item El carácter cuasi-bidireccional del PCF8574 permite usar el mismo chip como salida o como entrada; la
+máscara de entradas del firmware (0x00 en el expansor de salidas y 0xFF en el de entradas) evita que una
+escritura deshabilite una entrada.
+\item Un protocolo de texto con una única respuesta \texttt{OK} o \texttt{ERR} por orden, más mensajes
+asíncronos con prefijo propio, simplificó tanto la interfaz como la depuración.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{ds10314} STMicroelectronics, \emph{DS10314: STM32F411xC STM32F411xE -- Arm Cortex-M4 32b MCU+FPU, 125 DMIPS, 512KB Flash, 128KB RAM, USB OTG FS, 11 TIMs, 1 ADC, 13 comm. interfaces}, rev.~8, 2024.
+\bibitem{rm0383} STMicroelectronics, \emph{RM0383 Reference manual: STM32F411xC/E advanced Arm-based 32-bit MCUs}.
+\bibitem{um1734} STMicroelectronics, \emph{UM1734: STM32Cube USB device library}.
+\bibitem{pcf8574} Texas Instruments, \emph{PCF8574 Remote 8-Bit I/O Expander for I\textsuperscript{2}C Bus}, SCPS068K, 2024.
+\bibitem{cmsisdsp} ARM Ltd., \emph{CMSIS-DSP Software Library}, \url{https://github.com/ARM-software/CMSIS-DSP}.
+\bibitem{weact} WeAct Studio, \emph{MiniSTM32F4x1 (Black Pill)}, \url{https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1}.
+\bibitem{harris} F. J. Harris, ``On the use of windows for harmonic analysis with the discrete Fourier transform,'' \emph{Proc. IEEE}, vol.~66, no.~1, pp.~51--83, 1978.
+\bibitem{guias} Guías del curso Sistemas Embebidos: \emph{Puerto serial USB CDC con STM32F411 Black Pill} y \emph{Comunicación UART con STM32 Black Pill}, Universidad Tecnológica de Pereira, 2026.
+\end{thebibliography}
+
+\end{document}

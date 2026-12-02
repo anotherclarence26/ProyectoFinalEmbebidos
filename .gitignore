@@ -1,0 +1,29 @@
+# Compilación (CubeIDE la regenera con Build)
+firmware/EstacionBP/Debug/
+firmware/EstacionBP/Release/
+firmware/build_check/build/
+firmware/host_sim/estacion_sim
+*.o
+*.d
+*.su
+*.cyclo
+# Configuración local de Eclipse/CubeIDE
+firmware/EstacionBP/.settings/
+firmware/EstacionBP/*.launch
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Datos generados por la GUI al usarla (los de las pruebas están en datos_laboratorio/)
+gui/*.csv
+gui/*.txt
+!gui/requirements.txt
+gui/config_estacion.json
+# LaTeX
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
+informe/*.fls
+informe/*.fdb_latexmk
+informe/*.synctex.gz

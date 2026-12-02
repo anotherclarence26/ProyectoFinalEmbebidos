@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1040" viewBox="0 0 1500 1040" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1500" height="1040" fill="#ffffff"/>
+<text x="750.0" y="34" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Estación de adquisición y control – Esquema de conexiones</text>
+<text x="750.0" y="58" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">STM32F411CEU6 Black Pill · USB CDC · 2×PCF8574 (I2C, 0x20 y 0x21) · ADC 2 canales · 2 PWM · 2 salidas digitales · Lógica de 3,3 V en todo el sistema</text>
+<rect x="560" y="120" width="260" height="640" rx="12" fill="#1d2a3a" stroke="#0d141d" stroke-width="3"/>
+<text x="690.0" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold" font-style="normal">STM32F411CEU6</text>
+<text x="690.0" y="414" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#c9d6e3" font-weight="normal" font-style="normal">WeAct Black Pill v3</text>
+<text x="690.0" y="432" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#c9d6e3" font-weight="normal" font-style="normal">HSE 25 MHz · SYSCLK 96 MHz</text>
+<rect x="645" y="740" width="90" height="36" rx="6" fill="#9aa5b1" stroke="#555" stroke-width="2"/>
+<text x="690.0" y="766" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">USB-C</text>
+<polyline points="530,190 560,190" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="570" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#fff" font-weight="bold" font-style="normal">PA1</text>
+<text x="612" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#c9d6e3" font-weight="normal" font-style="normal">ADC1_IN1 · canal 0</text>
+<polyline points="530,330 560,330" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="570" y="334" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#fff" font-weight="bold" font-style="normal">PA4</text>
+<text x="612" y="334" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#c9d6e3" font-weight="normal" font-style="normal">ADC1_IN4 · canal 1</text>
+<polyline points="530,470 560,470" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="570" y="474" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#fff" font-weight="bold" font-style="normal">PA5</text>
+<text x="612" y="474" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#c9d6e3" font-weight="normal" font-style="normal">TIM2_CH1 · PWM1</text>
+<polyline points="530,590 560,590" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="570" y="594" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#fff" font-weight="bold" font-style="normal">PA8</text>
+<text x="612" y="594" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#c9d6e3" font-weight="normal" font-style="normal">TIM1_CH1 · PWM2</text>
+<polyline points="820,160 850,160" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="810" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="end" fill="#fff" font-weight="bold" font-style="normal">3V3</text>
+<text x="768" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c9d6e3" font-weight="normal" font-style="normal"></text>
+<polyline points="820,195 850,195" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="810" y="199" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="end" fill="#fff" font-weight="bold" font-style="normal">5V</text>
+<text x="768" y="199" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c9d6e3" font-weight="normal" font-style="normal">VBUS</text>
+<polyline points="820,260 850,260" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="810" y="264" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="end" fill="#fff" font-weight="bold" font-style="normal">PB6</text>
+<text x="768" y="264" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c9d6e3" font-weight="normal" font-style="normal">I2C1_SCL</text>
+<polyline points="820,300 850,300" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="810" y="304" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="end" fill="#fff" font-weight="bold" font-style="normal">PB7</text>
+<text x="768" y="304" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c9d6e3" font-weight="normal" font-style="normal">I2C1_SDA</text>
+<polyline points="820,560 850,560" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="810" y="564" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="end" fill="#fff" font-weight="bold" font-style="normal">PB12</text>
+<text x="760" y="564" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c9d6e3" font-weight="normal" font-style="normal">GPIO · OUT2</text>
+<polyline points="820,630 850,630" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="810" y="634" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="end" fill="#fff" font-weight="bold" font-style="normal">PC13</text>
+<text x="760" y="634" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c9d6e3" font-weight="normal" font-style="normal">GPIO · OUT1 (LED placa)</text>
+<polyline points="820,720 850,720" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="810" y="724" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="end" fill="#fff" font-weight="bold" font-style="normal">GND</text>
+<text x="768" y="724" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c9d6e3" font-weight="normal" font-style="normal">GND</text>
+<text x="810" y="650" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="end" fill="#f1c40f" font-weight="normal" font-style="italic">LED azul integrado: se enciende con PC13 = 0</text>
+<polyline points="690,776 690,800" fill="none" stroke="#666" stroke-width="3" stroke-linejoin="round"/>
+<rect x="620" y="800" width="140" height="50" rx="6" fill="#ecf0f1" stroke="#666" stroke-width="2"/>
+<text x="690" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">PC – GUI Python</text>
+<text x="690" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">USB CDC (COMx)</text>
+<rect x="40" y="110" width="470" height="195" rx="8" fill="#fdf6ec" stroke="#e0c9a6" stroke-width="1.5"/>
+<text x="52" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#d35400" font-weight="bold" font-style="normal">Canal 0 (PA1): potenciómetro 1 o señal de prueba de la FFT</text>
+<polyline points="120,160 120,150" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="111,150 129,150" fill="none" stroke="#c0392b" stroke-width="3" stroke-linejoin="round"/>
+<text x="120" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#c0392b" font-weight="bold" font-style="normal">3V3</text>
+<polyline points="120,160 120,175" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<rect x="113" y="175" width="14" height="50" rx="1" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline points="120,225 120,240" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="131" y="204.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal"></text>
+<text x="108" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">POT 10 kΩ</text>
+<polyline points="120,240 120,248" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="110,248 130,248" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="114,252 126,252" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="118,256 122,256" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="130,200 144,193 144,207" fill="#222"/>
+<polyline points="144,200 300,200" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="300" cy="200" r="4" fill="#d35400"/>
+<polyline points="300,200 330,190" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="345" cy="190" r="4" fill="#d35400"/>
+<text x="300" y="220" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#d35400" font-weight="bold" font-style="normal">J1</text>
+<polyline points="345,190 530,190" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<rect x="140" y="250" width="150" height="44" rx="4" fill="#fff" stroke="#d35400" stroke-width="1.5"/>
+<text x="215" y="268" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#d35400" font-weight="bold" font-style="normal">PA5 (PWM1) con un cable</text>
+<text x="215" y="284" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">o generador (1,65 V ± 1 V)</text>
+<polyline points="290,272 300,272" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,272 315,272" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<rect x="315" y="265" width="15" height="14" rx="1" fill="#fff" stroke="#d35400" stroke-width="2"/>
+<polyline points="330,272 345,272" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<text x="322.5" y="261" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">1 kΩ</text>
+<polyline points="345,272 345,190" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="345" cy="190" r="5" fill="none" stroke="#d35400" stroke-width="2"/>
+<polyline points="470,190 470,215" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="458,215 482,215" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="458,222 482,222" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="470,222 470,232" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="470,232 470,240" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="460,240 480,240" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="464,244 476,244" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="468,248 472,248" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="488" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">100 nF</text>
+<circle cx="470" cy="190" r="4" fill="#d35400"/>
+<rect x="40" y="312" width="470" height="140" rx="8" fill="#eef6fb" stroke="#a9cce3" stroke-width="1.5"/>
+<text x="52" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#1f6fb2" font-weight="bold" font-style="normal">Canal 1 (PA4): potenciómetro 2</text>
+<polyline points="120,362 120,352" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="111,352 129,352" fill="none" stroke="#c0392b" stroke-width="3" stroke-linejoin="round"/>
+<text x="120" y="347" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#c0392b" font-weight="bold" font-style="normal">3V3</text>
+<polyline points="120,362 120,377" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<rect x="113" y="377" width="14" height="50" rx="1" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline points="120,427 120,442" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="131" y="406.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal"></text>
+<text x="108" y="407" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">POT 10 kΩ</text>
+<polyline points="120,442 120,450" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="110,450 130,450" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="114,454 126,454" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="118,458 122,458" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="130,402 144,395 144,409" fill="#222"/>
+<polyline points="144,402 530,402" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="530,402 530,330" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="470,402 470,427" fill="none" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="458,427 482,427" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="458,434 482,434" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="470,434 470,444" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="470,444 470,452" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="460,452 480,452" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="464,456 476,456" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="468,460 472,460" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="488" y="434" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">100 nF</text>
+<circle cx="470" cy="402" r="4" fill="#d35400"/>
+<rect x="40" y="462" width="470" height="108" rx="8" fill="#f6f0fa" stroke="#c39bd3" stroke-width="1.5"/>
+<text x="52" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#7d3c98" font-weight="bold" font-style="normal">PWM1 (PA5, TIM2): LED + sonda del osciloscopio</text>
+<polyline points="530,470 530,505 330,505" fill="none" stroke="#7d3c98" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="270,505 285,505" fill="none" stroke="#7d3c98" stroke-width="2" stroke-linejoin="round"/>
+<rect x="285" y="498" width="30" height="14" rx="1" fill="#fff" stroke="#7d3c98" stroke-width="2"/>
+<polyline points="315,505 330,505" fill="none" stroke="#7d3c98" stroke-width="2" stroke-linejoin="round"/>
+<text x="300.0" y="494" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">330 Ω</text>
+<polyline points="270,505 230,505 230,512" fill="none" stroke="#7d3c98" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="221,512 239,512 230,528" fill="#e74c3c" stroke="#222" stroke-width="1.5"/>
+<polyline points="221,528 239,528" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="240,514 247,507" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="243,519 250,512" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="230,528 230,538" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230,538 230,546" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="220,546 240,546" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="224,550 236,550" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="228,554 232,554" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="400" cy="505" r="4" fill="#7d3c98"/>
+<polyline points="400,505 400,540" fill="none" stroke="#7d3c98" stroke-width="1.5" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<text x="408" y="545" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#666" font-weight="normal" font-style="normal">Osciloscopio CH1</text>
+<rect x="40" y="580" width="470" height="75" rx="8" fill="#f6f0fa" stroke="#c39bd3" stroke-width="1.5"/>
+<text x="52" y="600" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#7d3c98" font-weight="bold" font-style="normal">PWM2 (PA8, TIM1): segundo canal, sonda del osciloscopio</text>
+<polyline points="530,590 530,625 330,625" fill="none" stroke="#7d3c98" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="330,625 330,645" fill="none" stroke="#7d3c98" stroke-width="1.5" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<text x="320" y="645" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#666" font-weight="normal" font-style="normal">Osciloscopio CH2 (sin componentes)</text>
+<polyline points="850,260 1470,260" fill="none" stroke="#1f6fb2" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="850,300 1470,300" fill="none" stroke="#178a4a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1468" y="254" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="end" fill="#1f6fb2" font-weight="bold" font-style="normal">SCL</text>
+<text x="1468" y="294" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="end" fill="#178a4a" font-weight="bold" font-style="normal">SDA</text>
+<polyline points="850,160 1470,160" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<text x="1468" y="154" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="end" fill="#c0392b" font-weight="bold" font-style="normal">+3V3</text>
+<circle cx="900" cy="160" r="4" fill="#c0392b"/>
+<polyline points="900,160 900,175" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<rect x="893" y="175" width="14" height="70" rx="1" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline points="900,245 900,260" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="911" y="214.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">R_PU</text>
+<circle cx="900" cy="260" r="4" fill="#1f6fb2"/>
+<circle cx="950" cy="160" r="4" fill="#c0392b"/>
+<polyline points="950,160 950,175" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<rect x="943" y="175" width="14" height="110" rx="1" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline points="950,285 950,300" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="961" y="234.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">R_PU</text>
+<circle cx="950" cy="300" r="4" fill="#178a4a"/>
+<text x="925" y="340" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666" font-weight="normal" font-style="italic">Pull-ups del bus I2C a 3,3 V: ya vienen en los</text>
+<text x="925" y="353" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666" font-weight="normal" font-style="italic">módulos PCF8574 (no hay que añadirlas)</text>
+<rect x="955" y="400" width="250" height="150" rx="8" fill="#eafaf1" stroke="#178a4a" stroke-width="2"/>
+<text x="1080" y="422" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#178a4a" font-weight="bold" font-style="normal">PCF8574 #1 – salidas</text>
+<text x="1080" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">dirección 0x20</text>
+<text x="1080" y="458" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">A2 A1 A0 = GND GND GND</text>
+<text x="1080" y="476" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">VCC = 3,3 V · GND común · INT sin usar</text>
+<polyline points="1045,400 1045,260" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1045" cy="260" r="4" fill="#1f6fb2"/>
+<text x="1045" y="394" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#1f6fb2" font-weight="normal" font-style="normal">SCL</text>
+<polyline points="1125,400 1125,300" fill="none" stroke="#178a4a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1125" cy="300" r="4" fill="#178a4a"/>
+<text x="1125" y="394" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#178a4a" font-weight="normal" font-style="normal">SDA</text>
+<polyline points="975,550 975,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="975" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P0</text>
+<polyline points="1005,550 1005,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1005" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P1</text>
+<polyline points="1035,550 1035,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1035" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P2</text>
+<polyline points="1065,550 1065,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1065" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P3</text>
+<polyline points="1095,550 1095,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1095" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P4</text>
+<polyline points="1125,550 1125,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1125" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P5</text>
+<polyline points="1155,550 1155,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1155" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P6</text>
+<polyline points="1185,550 1185,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1185" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P7</text>
+<polyline points="975,570 975,580" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="967,596 983,596 975,581" fill="#f1c40f" stroke="#222" stroke-width="1.2"/>
+<polyline points="967,580 983,580" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="975,596 975,604" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="970" y="604" width="10" height="22" rx="1" fill="#fff" stroke="#222" stroke-width="1.3"/>
+<polyline points="975,626 975,636" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1005,570 1005,580" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="997,596 1013,596 1005,581" fill="#f1c40f" stroke="#222" stroke-width="1.2"/>
+<polyline points="997,580 1013,580" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1005,596 1005,604" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="1000" y="604" width="10" height="22" rx="1" fill="#fff" stroke="#222" stroke-width="1.3"/>
+<polyline points="1005,626 1005,636" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="969,636 1011,636" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<text x="965" y="640" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" fill="#c0392b" font-weight="bold" font-style="normal">+3V3</text>
+<text x="1029" y="595" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#666" font-weight="normal" font-style="italic">P2–P7 libres</text>
+<text x="1029" y="609" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#666" font-weight="normal" font-style="italic">(se pueden agregar</text>
+<text x="1029" y="623" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#666" font-weight="normal" font-style="italic">más LEDs igual)</text>
+<text x="1080" y="662" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">LED: +3V3 → 330 Ω → LED → Pn (enciende con 0)</text>
+<text x="1080" y="678" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">≈ 4 mA por LED (IOL máx. 25 mA por pin)</text>
+<rect x="1220" y="400" width="250" height="150" rx="8" fill="#eafaf1" stroke="#178a4a" stroke-width="2"/>
+<text x="1345" y="422" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#178a4a" font-weight="bold" font-style="normal">PCF8574 #2 – entradas</text>
+<text x="1345" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">dirección 0x21</text>
+<text x="1345" y="458" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">A2 A1 A0 = GND GND 3V3</text>
+<text x="1345" y="476" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666" font-weight="normal" font-style="normal">VCC = 3,3 V · GND común · INT sin usar</text>
+<polyline points="1310,400 1310,260" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1310" cy="260" r="4" fill="#1f6fb2"/>
+<text x="1310" y="394" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#1f6fb2" font-weight="normal" font-style="normal">SCL</text>
+<polyline points="1390,400 1390,300" fill="none" stroke="#178a4a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1390" cy="300" r="4" fill="#178a4a"/>
+<text x="1390" y="394" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#178a4a" font-weight="normal" font-style="normal">SDA</text>
+<polyline points="1240,550 1240,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1240" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P0</text>
+<polyline points="1270,550 1270,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1270" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P1</text>
+<polyline points="1300,550 1300,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1300" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P2</text>
+<polyline points="1330,550 1330,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1330" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P3</text>
+<polyline points="1360,550 1360,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1360" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P4</text>
+<polyline points="1390,550 1390,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1390" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P5</text>
+<polyline points="1420,550 1420,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1420" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P6</text>
+<polyline points="1450,550 1450,570" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1450" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">P7</text>
+<polyline points="1240,570 1240,580" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1240,594 1240,604" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1240" cy="580" r="4" fill="#222"/>
+<circle cx="1240" cy="594" r="4" fill="#222"/>
+<polyline points="1230,576 1230,598" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1230,587 1222,587" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1222,582 1222,592" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1240,604 1240,614" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1270,570 1270,580" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1270,594 1270,604" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1270" cy="580" r="4" fill="#222"/>
+<circle cx="1270" cy="594" r="4" fill="#222"/>
+<polyline points="1260,576 1260,598" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1260,587 1252,587" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1252,582 1252,592" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1270,604 1270,614" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1300,570 1300,580" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1300,594 1300,604" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1300" cy="580" r="4" fill="#222"/>
+<circle cx="1300" cy="594" r="4" fill="#222"/>
+<polyline points="1290,576 1290,598" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1290,587 1282,587" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1282,582 1282,592" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1300,604 1300,614" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1330,570 1330,580" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1330,594 1330,604" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1330" cy="580" r="4" fill="#222"/>
+<circle cx="1330" cy="594" r="4" fill="#222"/>
+<polyline points="1320,576 1320,598" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1320,587 1312,587" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1312,582 1312,592" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1330,604 1330,614" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1240,614 1330,614" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1285.0,614 1285.0,622" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1275.0,622 1295.0,622" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1279.0,626 1291.0,626" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1283.0,630 1287.0,630" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="1354" y="595" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" fill="#666" font-weight="normal" font-style="italic">P4–P7 libres</text>
+<text x="1345" y="662" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Entrada: pulsador a GND, o solo un</text>
+<text x="1345" y="678" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">cable que se toca a GND (presionado = 0)</text>
+<rect x="880" y="760" width="360" height="110" rx="8" fill="#fdedec" stroke="#f1948a" stroke-width="1.5"/>
+<text x="892" y="780" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#c0392b" font-weight="bold" font-style="normal">OUT2 (PB12): LED externo</text>
+<polyline points="850,560 870,560 870,805 900,805" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="900,805 915,805" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<rect x="915" y="798" width="30" height="14" rx="1" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<polyline points="945,805 960,805" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<text x="930.0" y="794" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">330 Ω</text>
+<polyline points="960,805 990,805 990,812" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="981,812 999,812 990,828" fill="#2ecc71" stroke="#222" stroke-width="1.5"/>
+<polyline points="981,828 999,828" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1000,814 1007,807" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="1003,819 1010,812" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="990,828 990,836" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="990,836 990,844" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="980,844 1000,844" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="984,848 996,848" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="988,852 992,852" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="892" y="860" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal" font-style="italic">OUT1 (PC13): LED integrado de la placa, activo en bajo</text>
+<polyline points="850,720 890,720" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="890,720 890,728" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="880,728 900,728" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="884,732 896,732" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="888,736 892,736" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<text x="910" y="732" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">GND común: módulos PCF8574, osciloscopio y generador</text>
+<text x="40" y="910" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Notas:</text>
+<text x="40" y="932" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal" font-style="normal">1. Todos los niveles lógicos son de 3,3 V: los PCF8574 se alimentan a 3,3 V (VCC 2,5–6 V según su hoja de datos), así SDA/SCL no superan 3,3 V.</text>
+<text x="40" y="950" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal" font-style="normal">2. Las entradas analógicas aceptan 0–3,3 V. Para validar la FFT sin generador: J1 hacia el cable de PA5 (PWM1), p. ej. 200 Hz al 50 %.</text>
+<text x="40" y="968" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal" font-style="normal">3. El segundo PCF8574 puede ser prestado: lo importante es que tenga otra dirección (A0 = 3V3 → 0x21). El firmware acepta 0x20–0x27 y 0x38–0x3F.</text>
+<text x="40" y="986" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal" font-style="normal">4. PA0 (botón KEY de la placa), PA9/PA10, PA11/PA12 (USB), PA13/PA14 (SWD), PH0/PH1 (cristal 25 MHz) no se usan como E/S de la aplicación.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4OWQ2MThlYy1jYjNiLTQ0YWMtODgwZS1iYWQxNmRjZjk1ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaP7EF0R1BFFlZub70chb7XsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplNTI4YTNkOC02NTA4LTRiYTUtOTJhYS0yMGNjOTJhZDg4NjFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoQfDk0Oc8+RvDPEMcy3VsjAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzSvjvoJMfE8IGCjIUIyjSFg3h5r+lnyvbR6u2kC5gcCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNvnHlDusiMZZOtpPb4AjsgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILtPTCMw4jUde1F5xuvRES12JAmhkMGv139EYSKcMcnjZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZevZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg5ZDYxOGVjLWNiM2ItNDRhYy04ODBlLWJhZDE2ZGNmOTVmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMwYTkzZTUwLTRlZDQtNGRhZi1iYmFkLWIyYzM0ZmYzMjE0YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDNK+O+gkx8TwgYKMhQjKNIWDeHmv6WfK9tHq7aQLmBwKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg5dJnrKhgWynjfx9orYmKPoXsFrlqyPQe+xMDVODFxA2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggZDvgB+P1yMhGD3wKe7JtX/FL3l5P/DXijPYnVWmFaO90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBIymRTbllTx2H4Ej5XNrLLPGINmvpwbm+RPeNmUsFBUBIxR8ZFZy1oZu3UjWFWbkQb/N81VPfV05vMcZApJI6E=</c2pa:manifest></metadata></svg>
