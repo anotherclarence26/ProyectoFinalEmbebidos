@@ -304,20 +304,21 @@ puerto y deshabilita los controles.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.8\textwidth]{figs/gui_digital.png}
+\includegraphics[width=0.54\textwidth]{figs/gui_digital.png}
 \caption{Pestaña de E/S digital con la tarjeta real: \texttt{I2C SCAN} detecta 0x20 y 0x21, el panel del
-segundo expansor se activa solo y queda configurado como 8 entradas, y abajo están las salidas OUT1 y OUT2.}
+segundo expansor se activa solo y queda configurado como 8 entradas (lectura 0xFF, ningún pulsador presionado),
+los LEDs de P0 y P1 del primero están encendidos y las salidas OUT1 y OUT2 también.}
 \label{fig:gui_io}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[height=5.6cm]{figs/gui_fft.png}\hfill
-\includegraphics[height=5.6cm]{figs/gui_fft_mcu.png}
+\includegraphics[height=4.7cm]{figs/gui_fft.png}\hfill
+\includegraphics[height=4.7cm]{figs/gui_fft_mcu.png}
 \caption{Pestaña FFT con la tarjeta real y PWM1 (\SI{200}{\hertz}, \SI{50}{\percent}) conectado a PA1.
 Izquierda: bloque de \num{1024} muestras a \SI{5}{\kilo\hertz} y su espectro, con la fundamental en
 \SI{200.05}{\hertz} y los armónicos de la onda cuadrada. Derecha: la misma medición calculada en el STM32
-con CMSIS-DSP (\SI{200.05}{\hertz}, \SI{2.0625}{\volt}, \SI{6.58}{\milli\second}).}
+con CMSIS-DSP (\SI{200.05}{\hertz}, \SI{2.062}{\volt}, \SI{6.58}{\milli\second}), igual a la del PC.}
 \label{fig:gui_fft}
 \end{figure*}
 
